@@ -1,0 +1,24 @@
+# g99-linux: kaldigimiz yer (17 Aralik 2026)
+
+Kullanici Turkce konusuyor, GitHub'da yeni, PC'si yok, telefondan test ediyor. Kisa ve adim adim anlat.
+
+## Hedef
+Root'suz, dualboot'suz tek bir Android uygulamasi: ARM64 Linux oyunlarini proot/Wine olmadan, Mali-G57'den en iyi fps ile calistiran launcher.
+
+## Cihaz
+Redmi Note 14 4G (24117RN76O), Helio G99 Ultra, Mali-G57 MC2, 8 GB, Android 16, kernel 6.12.30, 4K page.
+
+## Kanitlanan (test-4, gercek cihazda)
+- glibc 2.39 statik ve dinamik calisiyor (thread dahil). ld.so nativeLibraryDir'den, libc.so.6 filesDir'den.
+- Uygulama seccomp'u sadece set_robust_list (99) ve rseq (293) engelledi (bu testte). native/patch_syscalls.py bunlari -ENOSYS yapiyor. Robust mutex calismaz.
+- bionic process icinden stok Vulkan acik: Vulkan 1.3.303, 148 extension.
+
+## Derleme
+Her push'ta .github/workflows/build.yml APK derler ve Releases'e test-N olarak koyar. app/test.p12 sadece test icin, herkese acik bir imza; gercek surumde kullanma.
+Kod `test-1` dalinda.
+
+## Siradaki (denenmedi)
+2. glibc process'ten Mali'ye erisim. Aday: bionic tarafinda Vulkan server + glibc tarafinda Vulkan ICD (socket/shared memory), Winlator'in Vortek'ine benzer. Alternatif: libhybris. Once headless vkEnumeratePhysicalDevices, sonra AHardwareBuffer ile ekrana ucgen. IPC yuku olcul.
+3. Ses, dokunmatik, gamepad, internet (glibc DNS/resolv.conf ve diger seccomp engelleri test edilmedi).
+4. SuperTuxKart, Android surumuyle fps karsilastir (OpenGL icin Zink/gl4es gerekir).
+5. Launcher arayuzu.
