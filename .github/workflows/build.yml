@@ -32,7 +32,7 @@ jobs:
           P=$(curl -fsSL $M/dists/bookworm/main/binary-arm64/Packages.xz | xzcat | awk '$1=="Package:"{p=$2} p=="busybox-static" && $1=="Filename:"{print $2; exit}')
           curl -fsSL -o /tmp/bb.deb $M/$P
           dpkg-deb -x /tmp/bb.deb /tmp/bb
-          cp $(find /tmp/bb -type f -name busybox) $J/libbusybox.so
+          cp $(find /tmp/bb -type f -path '*/bin/busybox') $J/libbusybox.so
           python3 -I native/patch_syscalls.py $J/libbusybox.so
           sudo apt-get install -y qemu-user-static
           mkdir /tmp/bin && ln -s $PWD/$J/libbusybox.so /tmp/bin/sh
