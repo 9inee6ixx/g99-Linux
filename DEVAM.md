@@ -42,3 +42,9 @@ Windows .exe en sona, eklenti olarak.
 - test-8: terminal GERCEK CIHAZDA CALISIYOR (uname -a ok, ls ok). Cozum: busybox FEATURE_SUID kapali (setuid/setgid SIGSYS veriyordu).
 - Siradaki is: Debian arm64 rootfs'i uygulamaya koymak (proot'suz yol cevirisi + pty), sonra apt.
 - Dikkat: Debian programlari da 99/293 ve setuid/setgid engellerine takilacak.
+
+## Kullanici istegi: FEX/Box64 + PanVK gomulecek (ileride, GPU asamasinda)
+- Elinde: PanVK-FristOneRR-v4.0.1.zip (adrenotools formatinda, libvulkan_panfrost.so, Mesa 27.0.0, minApi 28) ve Winlator icin libvulkan_wrapper.so (FristOneRR 3.1.0). Dosyalar repoda YOK, gerekince kullanicidan iste.
+- libvulkan_wrapper.so BIONIC (libc.so, libadrenotools.so, xcb, libandroid-shmem istiyor): glibc process'e dogrudan yuklenemez. PanVK bionic taraftaki Vulkan server'da denenmeli, stok Mali surucusu yedek secenek.
+- Dagitmadan once lisans/izin kontrolu (Mesa MIT, wrapper icin yazara bak).
+- Box64/FEX: masaustu + GPU calistiktan sonra, x86 Linux, Steam ve .exe icin.
