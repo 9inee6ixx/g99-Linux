@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
         s.append(Build.MODEL).append(" | Android ").append(Build.VERSION.RELEASE)
          .append(" | kernel ").append(System.getProperty("os.version"))
          .append(" | page ").append(Os.sysconf(OsConstants._SC_PAGESIZE)).append("\n");
-        s.append("\n== 1) glibc statik ==\n").append(run(lib + "/libglibcstatic.so"));
+        s.append("\n== 1) glibc statik ==\n").append(run(lib + "/libcatch.so", lib + "/libglibcstatic.so"));
         s.append("\n== 2) glibc dinamik ==\n");
         try {
             File dir = new File(getFilesDir(), "glibc");
@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
                     Files.copy(in, new File(dir, n).toPath(), StandardCopyOption.REPLACE_EXISTING);
                 }
             }
-            s.append(run(lib + "/libglibcld.so", "--library-path", dir.getPath(), dir + "/hello"));
+            s.append(run(lib + "/libcatch.so", lib + "/libglibcld.so", "--library-path", dir.getPath(), dir + "/hello"));
         } catch (Exception e) { s.append(e).append("\n"); }
         s.append("\n== 3) Vulkan ==\n").append(run(lib + "/libvktest.so"));
         return s.toString();
