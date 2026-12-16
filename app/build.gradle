@@ -9,6 +9,15 @@ android {
         versionCode 1
         versionName '0.1'
     }
+    signingConfigs {
+        debug {
+            storeFile file('test.p12')
+            storeType 'pkcs12'
+            storePassword 'android'
+            keyAlias 'debug'
+            keyPassword 'android'
+        }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
