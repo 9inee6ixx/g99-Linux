@@ -28,3 +28,12 @@ Kod `test-1` dalinda.
 2. Ses, dokunmatik, gamepad, internet.
 3. GPU koprusu.
 4. SuperTuxKart + fps testi.
+
+## Plan degisti: hedef tam ARM64 Linux PC (masaustu + programlar + oyun)
+1. Terminal + Linux dosya sistemi. Durum: test-7'de yamali statik busybox shell (pipe, pty yok; CI'da qemu ile denendi, cihazda henuz degil). Sirada: Debian rootfs, proot'suz yol cevirisi, pty.
+2. Internet + paket kurma (apt).
+3. XFCE masaustu, once CPU ile cizim.
+4. Ses, klavye, mouse, gamepad.
+5. Mali GPU koprusu.
+6. Firefox + oyunlar, fps testi.
+Windows .exe en sona, eklenti olarak.
