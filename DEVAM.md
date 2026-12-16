@@ -22,3 +22,9 @@ Kod `test-1` dalinda.
 3. Ses, dokunmatik, gamepad, internet (glibc DNS/resolv.conf ve diger seccomp engelleri test edilmedi).
 4. SuperTuxKart, Android surumuyle fps karsilastir (OpenGL icin Zink/gl4es gerekir).
 5. Launcher arayuzu.
+
+## Guncel sira (kullanici istedi: kolaydan zora)
+1. Launcher arayuzu: ilk hali test-5'te (ekle/listele/calistir/sil, sadece konsol ciktisi). Cihazda henuz denenmedi.
+2. Ses, dokunmatik, gamepad, internet.
+3. GPU koprusu.
+4. SuperTuxKart + fps testi.
