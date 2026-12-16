@@ -37,3 +37,8 @@ Kod `test-1` dalinda.
 5. Mali GPU koprusu.
 6. Firefox + oyunlar, fps testi.
 Windows .exe en sona, eklenti olarak.
+
+## Son durum (17 Aralik 02:17)
+- test-8: terminal GERCEK CIHAZDA CALISIYOR (uname -a ok, ls ok). Cozum: busybox FEATURE_SUID kapali (setuid/setgid SIGSYS veriyordu).
+- Siradaki is: Debian arm64 rootfs'i uygulamaya koymak (proot'suz yol cevirisi + pty), sonra apt.
+- Dikkat: Debian programlari da 99/293 ve setuid/setgid engellerine takilacak.
