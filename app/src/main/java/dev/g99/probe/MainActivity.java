@@ -62,7 +62,7 @@ public class MainActivity extends Activity {
     private String run(String... cmd) {
         try {
             File log = new File(getCacheDir(), "out.txt");
-            Process p = new ProcessBuilder(cmd).redirectErrorStream(true).redirectOutput(log).start();
+            java.lang.Process p = new ProcessBuilder(cmd).redirectErrorStream(true).redirectOutput(log).start();
             if (!p.waitFor(20, TimeUnit.SECONDS)) { p.destroyForcibly(); return "ZAMAN ASIMI\n"; }
             return new String(Files.readAllBytes(log.toPath())) + "exit: " + p.exitValue() + "\n";
         } catch (Exception e) { return e + "\n"; }
