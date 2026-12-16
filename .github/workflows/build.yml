@@ -28,6 +28,15 @@ jobs:
           aarch64-linux-gnu-gcc $F -pthread native/glibc_test.c -o $A/hello
           cp -L /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 $J/libglibcld.so
           cp -L /usr/aarch64-linux-gnu/lib/libc.so.6 $A/libc.so.6
+          M=https://deb.debian.org/debian
+          P=$(curl -fsSL $M/dists/bookworm/main/binary-arm64/Packages.xz | xzcat | awk '$1=="Package:"{p=$2} p=="busybox-static" && $1=="Filename:"{print $2; exit}')
+          curl -fsSL -o /tmp/bb.deb $M/$P
+          dpkg-deb -x /tmp/bb.deb /tmp/bb
+          cp $(find /tmp/bb -type f -name busybox) $J/libbusybox.so
+          python3 -I native/patch_syscalls.py $J/libbusybox.so
+          sudo apt-get install -y qemu-user-static
+          mkdir /tmp/bin && ln -s $PWD/$J/libbusybox.so /tmp/bin/sh
+          qemu-aarch64-static -0 sh $J/libbusybox.so -c 'echo shell-ok'
           python3 -I native/patch_syscalls.py $J/libglibcstatic.so $J/libglibcld.so $A/libc.so.6
           NDK=${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}
           $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang $F native/catch.c -o $J/libcatch.so
