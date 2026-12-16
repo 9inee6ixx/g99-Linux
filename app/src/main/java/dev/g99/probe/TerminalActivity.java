@@ -70,7 +70,16 @@ public class TerminalActivity extends Activity {
                 char[] buf = new char[4096];
                 int n;
                 while ((n = r.read(buf)) > 0) print(new String(buf, 0, n));
-                print("\n[shell kapandi: " + sh.waitFor() + "]\n");
+                int code = sh.waitFor();
+                print("\n[shell kapandi: " + code + "]\n");
+                if (code == 159) {
+                    ProcessBuilder d = new ProcessBuilder(getApplicationInfo().nativeLibraryDir + "/libcatch.so",
+                        getFilesDir() + "/bin/sh", "-c", "echo teshis");
+                    java.lang.Process dp = d.redirectErrorStream(true).start();
+                    dp.getOutputStream().close();
+                    BufferedReader br = new BufferedReader(new InputStreamReader(dp.getInputStream()));
+                    for (String line; (line = br.readLine()) != null; ) print(line + "\n");
+                }
             } catch (Exception e) { print(e + "\n"); }
         }).start();
     }
