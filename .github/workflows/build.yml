@@ -1,0 +1,42 @@
+name: APK derle
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - name: Native testleri derle
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+          J=app/src/main/jniLibs/arm64-v8a
+          A=app/src/main/assets
+          mkdir -p $J $A
+          F="-O2 -Wl,-z,max-page-size=16384"
+          aarch64-linux-gnu-gcc $F -static -pthread native/glibc_test.c -o $J/libglibcstatic.so
+          aarch64-linux-gnu-gcc $F -pthread native/glibc_test.c -o $A/hello
+          cp -L /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 $J/libglibcld.so
+          cp -L /usr/aarch64-linux-gnu/lib/libc.so.6 $A/libc.so.6
+          NDK=${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}
+          $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang $F native/vk_test.c -o $J/libvktest.so -lvulkan
+      - name: APK derle
+        run: |
+          gradle assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk g99-test.apk
+      - name: APK'yi yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=test-${{ github.run_number }}
+          gh release create $tag g99-test.apk --prerelease --target ${{ github.sha }} --title "G99 test ${{ github.run_number }}" --notes "g99-test.apk dosyasini indirip kur."
