@@ -1,0 +1,11 @@
+name: Debian deney
+on:
+  push:
+    branches: [debian-deney]
+jobs:
+  test:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo bash native/debian/make_rootfs.sh
+      - run: bash native/debian/test.sh
